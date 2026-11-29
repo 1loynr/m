@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Youssef | Programmeur de cartes NFC intelligentes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --deep-blue: #071324;
+      --deep-red: #4a0e17;
+      --crimson-accent: #7f1d1d;
+      --burnt-orange: #c2410c;
+      --burnt-orange-bright: #ea580c;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --border-color: rgba(234, 88, 12, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(127, 29, 29, 0.45) 0%, transparent 48%),
+        radial-gradient(circle at 85% 20%, rgba(194, 65, 12, 0.16) 0%, transparent 42%),
+        linear-gradient(155deg, var(--deep-blue) 0%, #09182e 48%, var(--deep-red) 100%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      text-align: center;
+      padding: 32px 22px;
+      border-radius: 24px;
+      background: rgba(12, 27, 51, 0.45);
+      border: 1px solid rgba(234, 88, 12, 0.2);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(8px);
+    }
+
+    .avatar-wrapper {
+      width: 118px;
+      height: 118px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      padding: 3.5px;
+      background: linear-gradient(135deg, var(--burnt-orange-bright), var(--crimson-accent), #0ea5e9);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), 0 0 18px rgba(194, 65, 12, 0.25);
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #fdba74;
+      background: rgba(194, 65, 12, 0.16);
+      border: 1px solid rgba(234, 88, 12, 0.32);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 26px;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(145deg, rgba(12, 27, 51, 0.92), rgba(38, 11, 18, 0.88));
+      color: var(--text-primary);
+      text-decoration: none;
+      padding: 15px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+      transition: all 0.22s ease;
+      font-weight: 600;
+      font-size: 0.96rem;
+      cursor: pointer;
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .link-card:hover {
+      background: linear-gradient(145deg, rgba(18, 38, 71, 0.96), rgba(74, 14, 23, 0.92));
+      transform: translateY(-2px);
+      border-color: var(--burnt-orange-bright);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.4), 0 0 12px rgba(194, 65, 12, 0.22);
+    }
+
+    .link-content {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .link-card i.icon {
+      font-size: 1.35rem;
+      width: 26px;
+      text-align: center;
+    }
+
+    .phone-sub {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      font-weight: 400;
+      margin-top: 2px;
+    }
+
+    .instagram i.icon { color: #f43f5e; }
+    .whatsapp i.icon  { color: #22c55e; }
+    .maps i.icon      { color: var(--burnt-orange-bright); }
+    .phone i.icon     { color: #38bdf8; }
+    .vcard i.icon     { color: #f59e0b; }
+
+    .arrow {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .link-card:hover .arrow {
+      transform: translateX(4px);
+      color: var(--burnt-orange-bright);
+    }
+
+    .badge-pill {
+      font-size: 0.76rem;
+      color: #fdba74;
+      background: rgba(194, 65, 12, 0.25);
+      border: 1px solid rgba(234, 88, 12, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="avatar-wrapper">
+      <img id="profileAvatar" src="./IMG-20261125-WA0091.jpg" crossorigin="anonymous" alt="Youssef" class="avatar" />
+    </div>
+
+    <h1>Youssef</h1>
+    <div class="role-badge">
+      <i class="fas fa-wifi"></i>
+      <span>Programmeur de cartes NFC intelligentes</span>
+    </div>
+
+    <div class="links">
+      <a href="https://www.instagram.com/1loynr?evlk=MTg2OGJxc256bXR2cg==" target="_blank" rel="noopener noreferrer" class="link-card instagram">
+        <div class="link-content">
+          <i class="fab fa-instagram icon"></i>
+          <span>Compte Instagram</span>
+        </div>
+        <i class="fas fa-chevron-right arrow"></i>
+      </a>
+
+      <a href="https://wa.me/message/I7JQJ6PW26LJC1" target="_blank" rel="noopener noreferrer" class="link-card whatsapp">
+        <div class="link-content">
+          <i class="fab fa-whatsapp icon"></i>
+          <span>Contacter sur WhatsApp</span>
+        </div>
+        <i class="fas fa-chevron-right arrow"></i>
+      </a>
+
+      <a href="https://maps.app.goo.gl/22YLKE8gD3AYzQQL9?g_st=ac" target="_blank" rel="noopener noreferrer" class="link-card maps">
+        <div class="link-content">
+          <i class="fas fa-location-dot icon"></i>
+          <span>Localisation sur la carte</span>
+        </div>
+        <i class="fas fa-chevron-right arrow"></i>
+      </a>
+
+      <a href="tel:0619124321" class="link-card phone" title="Appuyer pour appeler">
+        <div class="link-content">
+          <i class="fas fa-phone icon"></i>
+          <div>
+            <span>Numéro de téléphone</span>
+            <span class="phone-sub">0619124321</span>
+          </div>
+        </div>
+        <span class="badge-pill">Appeler</span>
+      </a>
+
+      <button type="button" id="saveVcardBtn" onclick="downloadVCard()" class="link-card vcard">
+        <div class="link-content">
+          <i class="fas fa-address-card icon"></i>
+          <div>
+            <span>Enregistrer le contact</span>
+            <span class="phone-sub">Nom, photo, localisation et numéro</span>
+          </div>
+        </div>
+        <span class="badge-pill" id="vcardStatus">Fiche VCF</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function getAvatarBase64() {
+      return new Promise((resolve) => {
+        const img = document.getElementById('profileAvatar');
+        if (!img || !img.complete || img.naturalWidth === 0) {
+          resolve('');
+          return;
+        }
+        try {
+          const canvas = document.createElement('canvas');
+          const maxSize = 200;
+          const scale = Math.min(maxSize / img.naturalWidth, maxSize / img.naturalHeight, 1);
+          canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+          canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+          resolve(dataUrl.split(',')[1] || '');
+        } catch (e) {
+          resolve('');
+        }
+      });
+    }
+
+    function triggerDownloadFromString(vcfString) {
+      try {
+        const blob = new Blob([vcfString], { type: 'text/vcard;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Youssef.vcf';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        return true;
+      } catch (e) {
+        try {
+          const dataUri = 'data:text/vcard;charset=utf-8,' + encodeURIComponent(vcfString);
+          window.location.href = dataUri;
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+    }
+
+    async function downloadVCard() {
+      const statusBadge = document.getElementById('vcardStatus');
+      if (statusBadge) statusBadge.textContent = 'Préparation...';
+
+      const photoBase64 = await getAvatarBase64();
+      const lines = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'N:Youssef;;;;',
+        'FN:Youssef',
+        'TITLE:Programmeur de cartes NFC intelligentes',
+        'TEL;TYPE=CELL,VOICE:0619124321',
+        'ADR;TYPE=WORK,PREF:;;https://maps.app.goo.gl/22YLKE8gD3AYzQQL9?g_st=ac;;;;',
+        'LABEL;TYPE=WORK,PREF:https://maps.app.goo.gl/22YLKE8gD3AYzQQL9?g_st=ac',
+        'URL;TYPE=WEBSITE:https://1loynr.github.io/1/',
+        'URL;TYPE=SOCIAL:https://www.instagram.com/1loynr?evlk=MTg2OGJxc256bXR2cg==',
+        'URL;TYPE=CHAT:https://wa.me/message/I7JQJ6PW26LJC1'
+      ];
+
+      if (photoBase64) {
+        lines.push('PHOTO;ENCODING=b;TYPE=JPEG:' + photoBase64);
+      }
+
+      lines.push('END:VCARD');
+
+      const ok = triggerDownloadFromString(lines.join('
+'));
+
+      if (statusBadge) {
+        statusBadge.textContent = ok ? 'Téléchargé ✓' : 'Fiche VCF';
+        setTimeout(() => {
+          statusBadge.textContent = 'Fiche VCF';
+        }, 2500);
+      }
+    }
+  </script>
+
+</body>
+</html>
